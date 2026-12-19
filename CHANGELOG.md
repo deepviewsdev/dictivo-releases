@@ -2,6 +2,27 @@
 
 Generated from the release notes on [dictivo.app/changelog](https://dictivo.app/changelog/). Do not edit by hand.
 
+## 0.3.62 (2026-12-18)
+
+**Dictivo now measures your computer and picks the local model itself.**
+
+- Local setup is now one line, one progress bar and one test sentence. Dictivo downloads the speech files, checks the speed on this computer and keeps the largest model that turns 10 seconds of speech into text within 3 seconds. The hardware scan step and the Fast, Medium and Quality tiers are gone.
+- Settings › Engine now offers two modes: Automatic (recommended) and Faster, which uses the next smaller model. The full model list, Check speed again and model import are under Advanced.
+- The new recommended model is TheWhisper Large v3 Turbo Q5, a 574 MB download from downloads.dictivo.app. It is TheWhisper Large V3 Turbo by TheStage AI, licensed under CC BY 4.0 and credited in the app under Advanced. A speech detector that ships with Dictivo skips silence for this model.
+- On Intel Macs and Windows PCs, Dictivo first times a small model to decide what to download. Without a faster GPU engine, the largest model it picks by itself is Small.
+- If you update from an earlier version, Dictivo keeps your model while it downloads and measures the new one in the background, then switches and says "Local recognition was updated." On a test Mac with Apple silicon, dictation kept working during the download. The background switch never moves you to a smaller model, and Dictivo keeps a model you chose yourself.
+- If a recording has no speech, Dictivo now says so and pastes nothing. Your clipboard and History stay as they were.
+- On Apple silicon Macs with macOS 15 or later, a local transcript arrives 0.2 to 0.4 seconds sooner: Dictivo no longer waits for the engine to finish a sleep before it exits.
+
+## 0.3.61 (2026-12-04)
+
+**Licenses now go through Dictivo's own license service.**
+
+- Dictivo now activates, refreshes and removes licenses at app.dictivo.app, its own license service, instead of the license server of the previous payment provider. License keys you already have keep working.
+- Once after the update, Dictivo checks a license that is already active with the new service.
+- Settings › Privacy › Connections now lists license requests under app.dictivo.app, and Run check no longer tests a separate license server.
+- A license check now waits up to 25 seconds for an answer instead of 12.
+
 ## 0.3.60 (2026-11-24)
 
 **The Local trial is 7 days for new installs.**
